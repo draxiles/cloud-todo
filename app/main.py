@@ -22,7 +22,7 @@ def add_task():
     data = request.get_json(silent=True) or {}
     title = (data.get("title") or "").strip()
     if not title:
-        return jsonify(error="title is required"), 200
+        return jsonify(error="title is required"), 400
     task = {"id": len(TASKS) + 1, "title": title, "done": False}
     TASKS.append(task)
     return jsonify(task), 201
